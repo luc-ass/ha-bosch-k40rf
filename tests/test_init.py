@@ -146,6 +146,29 @@ async def test_a_rejected_token_asks_the_user_to_reauthenticate(
     )
 
 
+async def test_a_timeout_during_the_startup_probe_is_retried(
+    hass: HomeAssistant, mock_client: AsyncMock, config_entry: MockConfigEntry
+) -> None:
+    """The probe asks for everything at once, so it is the likeliest to time out."""
+    mock_client.async_get_many.side_effect = K40ConnectionError("timeout reading /system/type")
+    await setup_entry(hass, config_entry)
+
+    assert config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert "timeout reading /system/type" in (config_entry.reason or "")
+
+
+async def test_a_token_rejected_during_the_startup_probe_is_not_retried(
+    hass: HomeAssistant, mock_client: AsyncMock, config_entry: MockConfigEntry
+) -> None:
+    mock_client.async_get_many.side_effect = K40AuthError("revoked")
+    await setup_entry(hass, config_entry)
+
+    assert config_entry.state is ConfigEntryState.SETUP_ERROR
+    assert any(
+        flow["context"]["source"] == "reauth" for flow in hass.config_entries.flow.async_progress()
+    )
+
+
 async def test_only_present_resources_are_polled(
     hass: HomeAssistant,
     mock_client: AsyncMock,
