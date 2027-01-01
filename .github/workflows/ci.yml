@@ -30,6 +30,10 @@ jobs:
         run: |
           uv venv
           uv pip install --group dev
+          # Home Assistant pins its transitive dependencies in a file pip never
+          # reads. Without it a newer habluetooth gets in and the test plugin
+          # fails before the first test.
+          uv pip install --group dev --constraint .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt
           # The library is not a dev dependency. Home Assistant installs what
           # the manifest pins, so CI reads the pin from there and tests that
           # exact version -- one place to bump, and no way for the two to drift.
