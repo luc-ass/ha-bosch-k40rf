@@ -14,9 +14,9 @@
   ],
   "quality_scale": "bronze",
   "requirements": [
-    "pyk40rf==0.1.7"
+    "pyk40rf==0.1.8"
   ],
-  "version": "0.1.17",
+  "version": "0.1.18",
   "zeroconf": [
     "_hvac-open-api._tcp.local."
   ]

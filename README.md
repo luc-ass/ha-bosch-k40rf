@@ -14,7 +14,7 @@ every field it exposes is marked non-writable.
 API at all.
 
 > [!WARNING]
-> **Beta — version 0.1.17.**
+> **Beta — version 0.1.18.**
 >
 > Three heating systems have ever run this, all air-to-water heat pumps: the
 > development system, which also has hot water and mechanical ventilation, a
@@ -318,6 +318,8 @@ usually a commit the same day, and your system joins the table.
   always works.
 - **Pairing needs physical access and the same subnet.** There is no remote path
   to a first token.
+- **A variable tariff switched on later needs a reload.** Values the gateway
+  reports as inactive at startup are left out until the integration is reloaded.
 - **No history import.** The gateway keeps hourly, daily and monthly series;
   statistics here start the day you set the integration up.
 - **Entity names are English.** German covers the setup dialogue and the device
@@ -335,7 +337,7 @@ four places:
 | `manifest.json` → `issue_tracker` | required by HACS | must be absent |
 | Brand images | `custom_components/bosch_k40rf/brand/` | PR to `home-assistant/brands` |
 
-The dependency is the same in both: `pyk40rf==0.1.7` from PyPI, built from
+The dependency is the same in both: `pyk40rf==0.1.8` from PyPI, built from
 source by the library's own release workflow.
 
 ## Development
